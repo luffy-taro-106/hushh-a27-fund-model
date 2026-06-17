@@ -1,0 +1,27 @@
+Source notes for A27 IV Crush event study deck
+
+Generated data:
+- Backtest script: scripts/a27_iv_crush_backtest.py
+- Quarterly results calendar: outputs/a27_iv_crush_backtest/quarterly_events.csv
+- Event option trades: outputs/a27_iv_crush_backtest/iv_crush_trades.csv
+- Aggregate summary: outputs/a27_iv_crush_backtest/iv_crush_summary.csv
+
+External data sources used by the script:
+- NSE corporate financial results API with period=Quarterly for each A27 symbol.
+- NSE CM bhavcopy daily equity close archives.
+- NSE FO bhavcopy daily stock-option close, strike, expiry, volume, and open-interest archives.
+
+Methodology facts used in deck:
+- 921 deduplicated quarterly result filing dates were collected for 25 of the A27 names.
+- 1,619 earnings-event option observations were tested after requiring usable entry/exit option contracts.
+- 4,991 non-event control observations were sampled away from earnings windows.
+- Entry date: previous trading day before result filing date.
+- Exit date: next trading day after result filing date.
+- Strike selection: call wall and put wall from highest OI strike above/below spot, 7-35 DTE.
+- IV model: Black-Scholes implied volatility solved by bisection, r=6.5%, no dividend adjustment.
+- P&L model: short option sold at entry close less 2% premium haircut, bought back post-event at exit close plus 2% haircut.
+
+Limitations:
+- End-of-day bhavcopy data is used; this is not intraday execution replay.
+- Corporate-action adjusted spot series, full tax/STT/brokerage, exact lot-size cash accounting, dividend yield, and margin are not modeled.
+- The result tests one-day post-earnings close-to-close IV crush, not hold-to-expiry option selling.
