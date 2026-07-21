@@ -1,0 +1,17 @@
+{
+  "data_url":"https:\/\/raw.githubusercontent.com\/kalilurrahman\/NIFTY_50_STOCK_DATA\/main\/NIFTY50_stock_history.csv",
+  "output_dir":"outputs\/a27_nifty_put_spread_backtest",
+  "start_date":"2019-02-14",
+  "initial_treasury":220000.0,
+  "treasury_haircut":0.1,
+  "lot_size":65,
+  "spread_width":100.0,
+  "strike_step":50.0,
+  "annual_risk_free_rate":0.065,
+  "iv_floor":0.12,
+  "iv_cap":0.45,
+  "realized_vol_window":20,
+  "realized_vol_multiplier":1.05,
+  "entry_friction_points":2.0,
+  "current_margin_per_spread":37200.0
+}

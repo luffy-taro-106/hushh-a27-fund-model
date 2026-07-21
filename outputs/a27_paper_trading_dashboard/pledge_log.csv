@@ -1,0 +1,3 @@
+date,isin,symbol,pledged_face_value,market_value,haircut,collateral_received,pledge_charge,status,notes
+2026-07-01,IN002026Y121,182D241226,110000.0,107374.37,0.1,96636.93,35.4,PLEDGED,Paper pledge timestamp; replace with broker confirmation if supplied.
+2026-07-01,IN002026Z128,364D240627,110000.0,104418.64,0.1,93976.77,35.4,PLEDGED,Paper pledge timestamp; replace with broker confirmation if supplied.

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>India A27 Paper Trading Terminal</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-lockup">
+          <div class="brand-mark">A27</div>
+          <div class="brand-copy">
+            <strong>A27 Paper Trading Terminal</strong>
+            <span>India paper portfolio</span>
+          </div>
+        </div>
+
+        <div class="header-context">
+          <span id="asof-header">As of close</span>
+          <span class="model-tag"><span class="model-dot"></span>Paper model</span>
+        </div>
+
+        <div class="market-context">
+          <div class="market-quote">
+            <span>NIFTY</span>
+            <strong id="header-nifty">—</strong>
+            <small id="header-nifty-change">—</small>
+          </div>
+          <div class="market-quote">
+            <span>A27 model NAV</span>
+            <strong id="header-nav">—</strong>
+            <small id="header-nav-change">—</small>
+          </div>
+          <div class="market-time">
+            <span>Updated</span>
+            <strong id="generated-time">—</strong>
+          </div>
+        </div>
+      </header>
+
+      <aside class="side-rail" aria-label="Workspace navigation">
+        <nav class="rail-nav">
+          <button class="rail-link is-active" data-view="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3l8.5 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5a1.5 1.5 0 0 1-1.5-1.5Z"/></svg>
+            <span>Overview</span>
+          </button>
+          <button class="rail-link" data-view="execution">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5V5m0 14.5h16M7 15l3-4 3 2 5-7"/></svg>
+            <span>Execution</span>
+          </button>
+          <button class="rail-link" data-view="holdings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h16v11H4Zm4-4h8l2 4H6Z"/></svg>
+            <span>Holdings</span>
+          </button>
+          <button class="rail-link" data-view="treasury">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5M5 10.5h14M6.5 11v7m3.5-7v7m4-7v7m3.5-7v7M4 20h16"/></svg>
+            <span>Treasury</span>
+          </button>
+          <button class="rail-link" data-view="options">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M7 12h10"/></svg>
+            <span>Options</span>
+          </button>
+          <button class="rail-link" data-view="audit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7Zm7 0v4h4M10 12h5m-5 4h5"/></svg>
+            <span>Audit</span>
+          </button>
+        </nav>
+
+        <div class="rail-meta">
+          <span>Portfolio start</span>
+          <strong id="portfolio-start">29 Jun 2026</strong>
+          <span>Base currency</span>
+          <strong>INR</strong>
+          <span>Account</span>
+          <strong>A27-PAPER-001</strong>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="summary-strip" id="summary-strip" aria-label="Account summary"></section>
+
+        <section class="dashboard-grid">
+          <article class="surface nav-surface" id="nav-panel">
+            <header class="surface-header">
+              <div>
+                <h1>NAV over time</h1>
+                <p id="nav-meta">Inception 29 Jun 2026</p>
+              </div>
+              <div class="surface-callout">
+                <strong id="nav-pnl">—</strong>
+                <span>vs. inception</span>
+              </div>
+            </header>
+            <div class="nav-chart" id="nav-chart"></div>
+          </article>
+
+          <article class="surface timeline-surface" id="execution-panel">
+            <header class="surface-header compact">
+              <h2>Execution timeline</h2>
+            </header>
+            <div class="timeline" id="execution-timeline"></div>
+          </article>
+
+          <article class="surface treasury-surface" id="treasury-panel">
+            <header class="surface-header compact">
+              <h2>Treasury · Government of India T-bills</h2>
+            </header>
+            <div class="treasury-table" id="treasury-table"></div>
+            <div class="assumption-note">
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 20H3Zm0 6v4.5m0 3v.5"/></svg>
+                <strong>Paper assumption</strong>
+              </div>
+              <p id="treasury-assumption">Broker ISIN and pledge confirmation are pending.</p>
+            </div>
+          </article>
+
+          <article class="surface executions-surface" id="recent-panel">
+            <header class="surface-header compact with-metric">
+              <div>
+                <h2>Recent executions</h2>
+                <p>Excel-sequenced VWAP session fills</p>
+              </div>
+              <strong id="executed-count">—</strong>
+            </header>
+            <div class="table-viewport">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Instrument</th><th>Action</th><th class="numeric">Qty</th><th class="numeric">Price</th><th class="numeric">All-in cost</th></tr>
+                </thead>
+                <tbody id="recent-executions"></tbody>
+              </table>
+            </div>
+            <button class="surface-link" data-open-table="ledger">View complete execution ledger <span>→</span></button>
+          </article>
+
+          <article class="surface orders-surface" id="orders-panel">
+            <header class="surface-header compact with-metric">
+              <div>
+                <h2>Remaining tranche orders</h2>
+                <p id="phase-status">Two-session progress and 30-session phase gates</p>
+              </div>
+              <strong id="remaining-count">—</strong>
+            </header>
+            <div class="table-viewport">
+              <table>
+                <thead>
+                  <tr><th>Instrument</th><th>Tranche</th><th class="numeric">Limit</th><th class="numeric">Current</th><th>Status</th></tr>
+                </thead>
+                <tbody id="remaining-orders"></tbody>
+              </table>
+            </div>
+            <button class="surface-link" data-open-table="orders">View all tranche orders <span>→</span></button>
+          </article>
+
+          <article class="surface options-surface" id="options-panel">
+            <header class="surface-header compact">
+              <div>
+                <h2>Options overlay gate</h2>
+                <p>All checks must pass before entry</p>
+              </div>
+              <span class="inline-status" id="option-position-status">No position</span>
+            </header>
+            <div class="gate-list" id="option-gates"></div>
+            <div class="candidate-panel" id="option-candidate"></div>
+            <button class="surface-link" data-open-table="actions">Open signal and action log <span>→</span></button>
+          </article>
+        </section>
+
+        <footer class="workspace-footer">
+          <span id="source-summary">Source: NSE India, RBI</span>
+          <span class="system-status"><i></i>Model checks reconciled</span>
+          <span id="footer-asof">Data as of close</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="data-drawer" id="data-drawer" aria-hidden="true" aria-label="Detailed portfolio data">
+      <header class="drawer-header">
+        <div>
+          <span>Portfolio detail</span>
+          <h2 id="drawer-title">Execution ledger</h2>
+        </div>
+        <button class="drawer-close" id="drawer-close" aria-label="Close detail panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="drawer-toolbar">
+        <div class="drawer-tabs" role="tablist">
+          <button class="drawer-tab is-active" data-drawer-tab="ledger">Ledger</button>
+          <button class="drawer-tab" data-drawer-tab="holdings">Holdings</button>
+          <button class="drawer-tab" data-drawer-tab="orders">Orders</button>
+          <button class="drawer-tab" data-drawer-tab="actions">Signals</button>
+          <button class="drawer-tab" data-drawer-tab="audit">Audit</button>
+        </div>
+        <label class="drawer-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="drawer-search" type="search" placeholder="Filter rows" autocomplete="off" />
+        </label>
+      </div>
+      <div class="drawer-table-wrap">
+        <table class="drawer-table">
+          <thead id="drawer-table-head"></thead>
+          <tbody id="drawer-table-body"></tbody>
+        </table>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

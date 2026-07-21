@@ -1,0 +1,3 @@
+signal_date,planned_entry_date,nifty_close,dma_50,dma_100,dma_50_slope_5d,atr_14_pct,atr_percentile_252,filter_price_above_100dma,filter_50dma_above_100dma,filter_slope,filter_atr,final_signal,status,notes,source_url
+2026-06-30,2026-07-01,23865.75,23839.64,24136.68,-0.000321,0.010541,0.626984,False,False,False,False,False,SKIP_SIGNAL,"Failed filters: priceAbove100dma, ma50Above100dma, ma50SlopePass, atrRankPass",https://archives.nseindia.com/content/indices/ind_close_all_30062026.csv
+2026-07-07,2026-07-08,24398.7,23828.35,24073.95,-0.000474,0.008636,0.519841,True,False,False,True,False,SKIP_SIGNAL,"Failed filters: ma50Above100dma, ma50SlopePass",https://archives.nseindia.com/content/indices/ind_close_all_07072026.csv
